@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.2 (contract 1) - 2026-12-13
+
+**The dispatch server is registered as `slate-dispatch`.** Ships alongside claude-agent-kit 26.12.2, codex-agent-kit 26.12.2, agy-agent-kit 26.12.2 and slate-agent-kit v26.12.2 (slate RFC-0027).
+
+- **Registered name (slate RFC-0027).** The installer registers the dispatch server as `slate-dispatch` in every harness; the binary `dispatch`, the release assets and the tool names (`dispatch_consult`, `dispatch_submit` and the rest) do not change. The Kimi plugin `slate-agent-kit-mcp` lists it as `slate-dispatch`, so its tools are `mcp__plugin-slate-agent-kit-mcp_slate-dispatch__<tool>`, and the plugin's `SKILL.md` names them so. The rename comes from the Claude desktop app, which keeps the name `dispatch` for its own feature; every harness uses the one name.
+- **Upgrading.** The next `install`, `configure` or `slate-setup mcp` run registers `slate-dispatch`, then unregisters `dispatch` and restores the approvals it wrote for that name, and keeps the `dispatch` binary; the summary shows `dispatch (registered as slate-dispatch from now on)`. A run that registers nothing (`install --binaries skip`) or fails before registering leaves `dispatch` registered for the next run. Your own references to the old tool names (hooks, permission entries, rules you wrote) are not changed.
+- **Dispatch rule.** The rule says the server is registered as `slate-dispatch`.
+
 ## 26.12.1 (contract 1) - 2026-12-12
 
 **palette can check a copy that holds only the documents.** Ships alongside claude-agent-kit 26.12.1, codex-agent-kit 26.12.1, agy-agent-kit 26.12.1 and slate-agent-kit v26.12.1 (palette RFC-0007).

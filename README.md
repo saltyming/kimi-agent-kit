@@ -2,7 +2,7 @@
 
 An operating manual and rule set for the Kimi Code CLI (`AGENTS.md` plus rule files), the palette document system with its skills, and two shared MCP servers: `dispatch` (asynchronous execution by a coding agent, and second opinions from another model family) and `palette` (reads, checks and writes palette documents). One installer, `slate-setup`, installs all of it, registers the servers as a Kimi plugin, writes your preferences and sets the subagent default model.
 
-This is kimi-agent-kit 26.12.1 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.1 provides the binaries; the four kits and the slate release share one version, `YY.MM.N`, and the contract number alone says whether an installed kit stays compatible. The Claude, Codex and Antigravity kits are rendered from the same source and differ only where the harness does.
+This is kimi-agent-kit 26.12.2 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.2 provides the binaries; the four kits and the slate release share one version, `YY.MM.N`, and the contract number alone says whether an installed kit stays compatible. The Claude, Codex and Antigravity kits are rendered from the same source and differ only where the harness does.
 
 ## What's Inside
 
@@ -31,7 +31,7 @@ Kimi Code loads a single user-scope `$KIMI_CODE_HOME/AGENTS.md` that applies to 
 
 The manual and rule files come to about 30 KB; skills and prefs are outside `AGENTS.md` and load only when used.
 
-**Kimi surface.** The servers reach Kimi Code as the local plugin `slate-agent-kit-mcp`, so tool names are plugin-prefixed and differ from the plain names other harnesses use, for example `mcp__plugin-slate-agent-kit-mcp_dispatch__dispatch_consult` and `mcp__plugin-slate-agent-kit-mcp_palette__palette_status`. Skills are scanned natively from `$KIMI_CODE_HOME/skills`. If the plugin is not installed, the agent says the tool surface is missing and does not pretend a call was made.
+**Kimi surface.** The servers reach Kimi Code as the local plugin `slate-agent-kit-mcp`, so tool names are plugin-prefixed and differ from the plain names other harnesses use, for example `mcp__plugin-slate-agent-kit-mcp_slate-dispatch__dispatch_consult` and `mcp__plugin-slate-agent-kit-mcp_palette__palette_status`. Skills are scanned natively from `$KIMI_CODE_HOME/skills`. If the plugin is not installed, the agent says the tool surface is missing and does not pretend a call was made.
 
 ### Action levels
 
@@ -161,7 +161,7 @@ irm https://raw.githubusercontent.com/saltyming/kimi-agent-kit/main/install.ps1 
 
 The PowerShell script also accepts the earlier installers' switches: `-Uninstall`, `-SkipMcp` and `-DispatchRoots <paths>`.
 
-The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.1, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
+The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.2, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
 
 | Command | Does |
 |---|---|
@@ -171,7 +171,7 @@ The entry point downloads the prebuilt `slate-setup` for your platform from slat
 
 | Option | Meaning |
 |---|---|
-| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.1 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
+| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.2 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
 | `--slate-dir <dir>` | The slate checkout to build from. |
 | `--roots <paths>` | Workspace roots dispatch and palette may work in, as an OS path list. When it is not given, the `DISPATCH_ROOTS` environment variable is used. Kimi needs one (see above). |
 | `--set <key>=<value>` | Pre-answers a prefs question; repeatable. Keys are `<file>.<key>`, for example `consult.level=auto` or `git.signing=no-gpg-sign`. |
@@ -198,6 +198,7 @@ What it writes: `AGENTS.md`, reference copies of the rules in `rules/`, `skills/
 
 Run the same install command over an earlier release (0.7.x). Beyond the files:
 
+- **The dispatch server is registered as `slate-dispatch`** (releases before 26.12.2), because the Claude desktop app keeps the name `dispatch` for its own feature and never starts a server registered under it: its `dispatch` entry in the `slate-agent-kit-mcp` plugin is removed, the server is registered again as `slate-dispatch`, and the `dispatch` binary stays. References of your own to the old tool names (hooks, permission entries, rules) are not changed.
 - **The aside server is retired** (releases before 26.10.1): its registration is removed, its binary deleted unless another kit still lists it, and the configuration keys written for it restored; `kimi-agent-kit--aside-prefs.md` is renamed to `kimi-agent-kit--consult-prefs.md` after you confirm, with its values and notes kept.
 - **Prefs are migrated** after you confirm each file (without a terminal they are migrated). The old file is copied to `<file>.bak-<UTC timestamp>`; the new file starts from the current template, takes every value that has a new setting, and keeps your `Notes` and `Repository overrides` sections as they were.
 
