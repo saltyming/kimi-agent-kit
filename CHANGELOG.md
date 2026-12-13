@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.3 (contract 1) - 2026-12-14
+
+**Faster Palette checks and staging.** Ships alongside claude-agent-kit 26.12.3, codex-agent-kit 26.12.3, agy-agent-kit 26.12.3 and slate-agent-kit v26.12.3.
+
+- Palette reuses dependency sets and common edits within each analysis. Up to four workers process independent documents while preserving the order of edits and diagnostics.
+- A `Forbid` rule now matches across wrapped lines within a prose block. The checks template explains how Palette joins the lines with single spaces (Palette RFC-0008).
+- Run the installer again to update the binaries and templates. The document format and MCP tool inputs stay the same.
+
 ## 26.12.2 (contract 1) - 2026-12-13
 
 **The dispatch server is registered as `slate-dispatch`.** Ships alongside claude-agent-kit 26.12.2, codex-agent-kit 26.12.2, agy-agent-kit 26.12.2 and slate-agent-kit v26.12.2 (slate RFC-0027).
