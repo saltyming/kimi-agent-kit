@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.12.4 (contract 1) - 2026-12-31
+
+**Five articles on authority and accountability.** Ships with slate-agent-kit v26.12.4.
+
+- The manual limits approval to the work the user explicitly directs or accepts. Agents must trace approval to the user's words and identify their own decisions.
+- The execution rule calls for checking the diff against the approved outcome, including new restrictions in prompts, tests and CI.
+- The manual and eight standing rules now total 10,393 bytes. If your own rules cite the old articles, review those references after reinstalling. Start a new session to load the changes.
+
 ## 26.12.3 (contract 1) - 2026-12-14
 
 **Faster Palette checks and staging.** Ships alongside claude-agent-kit 26.12.3, codex-agent-kit 26.12.3, agy-agent-kit 26.12.3 and slate-agent-kit v26.12.3.

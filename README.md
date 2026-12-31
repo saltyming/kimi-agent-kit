@@ -2,34 +2,33 @@
 
 An operating manual and rule set for the Kimi Code CLI (`AGENTS.md` plus rule files), the palette document system with its skills, and two shared MCP servers: `dispatch` (asynchronous execution by a coding agent, and second opinions from another model family) and `palette` (reads, checks and writes palette documents). One installer, `slate-setup`, installs all of it, registers the servers as a Kimi plugin, writes your preferences and sets the subagent default model.
 
-This is kimi-agent-kit 26.12.3 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.3 provides the binaries; the four kits and the slate release share one version, `YY.MM.N`, and the contract number alone says whether an installed kit stays compatible. The Claude, Codex and Antigravity kits are rendered from the same source and differ only where the harness does.
+This is kimi-agent-kit 26.12.4 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.4 provides the binaries; the four kits and the slate release share one version, `YY.MM.N`, and the contract number alone says whether an installed kit stays compatible. The Claude, Codex and Antigravity kits are rendered from the same source and differ only where the harness does.
 
 ## What's Inside
 
 ### Manual and rules
 
-`AGENTS.md` is a set of numbered articles in six parts: each states one norm and the test that shows it was broken, is defined once and is cited by number (`§ 6`). The rule files hold only what the articles do not imply.
+`AGENTS.md` contains five articles. The eight rule files explain how the agent applies them.
 
-| Part | Articles | What it says |
-|---|---|---|
-| **I Direction** | § 1–6 | You set scope, priority, trade-offs and what counts as done; the agent neither expands nor shrinks the scope nor swaps in an approach it prefers. You decide whether a turn is discussion or execution; a next step written in a document is a proposal. The whole approved scope is delivered, and a completion criterion only you can authorize (a push, a merge) is raised before work begins. Documents advise; your approval authorizes. Deferred scope and any deviation from an approved plan come back to you first. |
-| **II Autonomy** | § 7–9 | Under your direction the agent picks method, order and tools and judges whether consulting, dispatching or delegating is worth its cost; no article makes any of them mandatory on a condition. Consultation, dispatch and subagents each have a level. Changes hold for every platform and caller the code claims and fix the cause. |
-| **III State** | § 10–13 | No rollback on the agent's own initiative; "undo" reverses this session's edits with file edits, not git; your uncommitted changes are left alone; destructive git runs only when you name the command and see everything it affects. |
-| **IV Delegation** | § 14–15 | One writer per file; delegates are bound by every article and report instead of deviating. |
-| **V Verification and reporting** | § 16–17 | Verify before claiming completion; report failures as failures; a completion report opens with what remains. |
-| **VI Conduct** | § 18–21 | Formal register; plain wording without stock metaphors, fillers, flattery or self-praise; context usage is not a reason to stop; native memory holds only what has no other home (see `memory-triage` below). |
+| Article | What it covers |
+|---|---|
+| § 1 Authority | You set the outcome and boundaries. The agent chooses how to work within them. |
+| § 2 Authorization | Only your explicit direction or approval authorizes the work it covers. |
+| § 3 Fidelity | The agent delivers the whole approved scope and asks before departing from it. |
+| § 4 Preservation | The agent preserves your work and decisions. |
+| § 5 Accountability | The agent verifies the result, reports limitations and traces each claimed approval to your words. |
 
 Kimi Code loads a single user-scope `$KIMI_CODE_HOME/AGENTS.md` that applies to every project, so the installer writes that file as the manual followed by every rule file and your custom rules, each separated by a `---` line. The copies in `$KIMI_CODE_HOME/rules/` are reference material. The rule files:
 
 - `kimi-agent-kit--kimi-surface.md`: what differs in Kimi Code (see below), and the standing instruction: the manual settles the choices Kimi Code leaves to you and changes nothing the harness reserves to itself.
-- `kimi-agent-kit--task-execution.md`: the execution loop, undo and memory.
+- `kimi-agent-kit--task-execution.md`: the execution loop, reporting, writing and memory.
 - `kimi-agent-kit--palette.md`: the palette document system.
 - `kimi-agent-kit--delegation.md`: subagents and the other ways work leaves the session, with the Kimi delegation surfaces.
 - `kimi-agent-kit--models.md`: which model and effort a delegate, a dispatch step or a consultation runs on, with the Kimi Code models.
-- `kimi-agent-kit--git-workflow.md`: how your git preferences are read, asked for and recorded, and destructive git.
+- `kimi-agent-kit--git-workflow.md`: Git preferences, preservation, undo and destructive operations.
 - `kimi-agent-kit--consult.md` and `kimi-agent-kit--dispatch.md`: when consultation and dispatch are worth using, and how a run is waited on.
 
-The manual and rule files come to about 30 KB; skills and prefs are outside `AGENTS.md` and load only when used.
+The manual and eight rules total 10,393 bytes before preferences, custom rules and installer separators. Skills load on demand.
 
 **Kimi surface.** The servers reach Kimi Code as the local plugin `slate-agent-kit-mcp`, so tool names are plugin-prefixed and differ from the plain names other harnesses use, for example `mcp__plugin-slate-agent-kit-mcp_slate-dispatch__dispatch_consult` and `mcp__plugin-slate-agent-kit-mcp_palette__palette_status`. Skills are scanned natively from `$KIMI_CODE_HOME/skills`. If the plugin is not installed, the agent says the tool surface is missing and does not pretend a call was made.
 
@@ -64,7 +63,7 @@ palette is a project's document system. It is on only in a project that contains
 - **No development-stage records.** No document keeps progress narrative (what ran when, which model, which batch) or instructions to a later session; version control and session transcripts hold that history. An earlier session's view is a dated `Proposal`.
 - **State is updated in place**, when a decision is made or a fact is verified, so a session that ends at any point leaves the documents true.
 - **Resume.** A new session reads state within a budget, reports the lint result, where things stand, the open questions and a proposal, then waits for your direction.
-- **Closing a phase** marks each item `done` with an outcome pointer or `dropped`, adds new problems as proposed items with your consent, and deletes the phase's files.
+- **Closing a phase** marks each item `done` with an outcome pointer or `dropped`, adds new problems as proposed items with your consent, and keeps the phase's files.
 - Documents are reStructuredText in a small house-style subset. The templates ship with the kit (`$KIMI_CODE_HOME/skills/palette-init/templates/`) and through the palette server.
 
 | Skill | Use |
@@ -79,7 +78,7 @@ The backlog, phase and deliverable cadence is inspired by [mano](https://github.
 
 ### memory-triage and the memory invariant
 
-§ 21 puts native memory last: a fact goes to the code, a maintained document, a rule file or palette first. A correction that only concerns the current task is applied and not stored; a correction that is a rule is proposed to you as text for the project's instruction file or for this kit.
+The execution rule reserves memory for lasting facts with no other home. Corrections apply to the current work. The agent proposes durable rules for the project or kit and saves corrections to memory only on request.
 
 Kimi Code has no native memory, so the invariant applies when you ask the agent to remember something and to any memory file it writes. The `memory-triage` skill, shared with the other kits, proposes memory by memory whether to keep, promote, revise, merge or delete it (or that a rule already covers it), each with a reason, and changes nothing until you choose; it has no native Kimi memory to review.
 
@@ -161,7 +160,7 @@ irm https://raw.githubusercontent.com/saltyming/kimi-agent-kit/main/install.ps1 
 
 The PowerShell script also accepts the earlier installers' switches: `-Uninstall`, `-SkipMcp` and `-DispatchRoots <paths>`.
 
-The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.3, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
+The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.4, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
 
 | Command | Does |
 |---|---|
@@ -171,7 +170,7 @@ The entry point downloads the prebuilt `slate-setup` for your platform from slat
 
 | Option | Meaning |
 |---|---|
-| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.3 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
+| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.4 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
 | `--slate-dir <dir>` | The slate checkout to build from. |
 | `--roots <paths>` | Workspace roots dispatch and palette may work in, as an OS path list. When it is not given, the `DISPATCH_ROOTS` environment variable is used. Kimi needs one (see above). |
 | `--set <key>=<value>` | Pre-answers a prefs question; repeatable. Keys are `<file>.<key>`, for example `consult.level=auto` or `git.signing=no-gpg-sign`. |
